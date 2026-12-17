@@ -68,7 +68,7 @@ launchctl unsetenv no_proxy
 打开 PowerShell，将端口替换为代理客户端显示的 HTTP/Mixed 端口：
 
 ```powershell
-$port = 7897 # 替换为你自己的端口
+$port = [int](Read-Host "输入代理客户端显示的 HTTP/Mixed 端口")
 Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue
 ```
 
@@ -79,7 +79,7 @@ Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinu
 在 PowerShell 执行：
 
 ```powershell
-$port = 7897 # 替换为你自己的 HTTP/Mixed 端口
+$port = [int](Read-Host "输入代理客户端显示的 HTTP/Mixed 端口")
 $proxy = "http://127.0.0.1:$port"
 
 [Environment]::SetEnvironmentVariable("HTTP_PROXY", $proxy, "User")
@@ -108,7 +108,8 @@ $proxy = "http://127.0.0.1:$port"
 如果只想临时测试 CLI，也可以在同一个 PowerShell 窗口设置当前进程变量后启动 CLI：
 
 ```powershell
-$env:HTTP_PROXY = "http://127.0.0.1:7897" # 替换端口
+$port = Read-Host "输入代理客户端显示的 HTTP/Mixed 端口"
+$env:HTTP_PROXY = "http://127.0.0.1:$port"
 $env:HTTPS_PROXY = $env:HTTP_PROXY
 codex
 ```
@@ -177,7 +178,7 @@ curl -sS -o /dev/null -w 'HTTP %{http_code}\n' \
 Windows PowerShell 使用 `curl.exe`：
 
 ```powershell
-$port = 7897 # 替换端口
+$port = Read-Host "输入代理客户端显示的 HTTP/Mixed 端口"
 curl.exe -sS -o NUL -w "HTTP %{http_code}\n" -x "http://127.0.0.1:$port" --connect-timeout 5 --max-time 15 https://api.openai.com/v1/models
 ```
 
